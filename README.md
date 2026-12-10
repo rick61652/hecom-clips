@@ -20,7 +20,7 @@ for a phone, writes the subtitles, renders the files and tells you what still ne
 ## Install (one time)
 
 1. On this GitHub page, click **Code → Download ZIP**, then unzip it into your **Documents**
-   folder. You'll get a folder called `hecom-clips`.
+   folder. You'll get a folder called `hecom-clips-main`. Rename it to `hecom-clips`.
 2. Open the Claude desktop app, go to the **Code** tab, and choose the `hecom-clips` folder.
 3. Type: **"Set me up"** (or «سيتابيلي الكيت»).
 
@@ -50,14 +50,14 @@ Your original recordings are never changed or deleted.
 
 ## Updating
 
-Download the ZIP again and replace the `hecom-clips` folder. Your recordings, clips, settings and
+Download the ZIP again, unzip it, rename it to `hecom-clips` and replace the old folder. Your recordings, clips, settings and
 keys live outside it, so nothing is lost.
 
 ---
 
 ## En bref (FR)
 
-1. **Code → Download ZIP**, puis décompressez dans *Documents*.
+1. **Code → Download ZIP**, puis décompressez dans *Documents* et renommez le dossier `hecom-clips-main` en `hecom-clips`.
 2. Ouvrez l'app Claude, onglet **Code**, et choisissez le dossier `hecom-clips`.
 3. Écrivez **« Installe-moi le kit »**. Claude s'occupe du reste et vous guide pour les deux comptes
    (Groq et Punica).
