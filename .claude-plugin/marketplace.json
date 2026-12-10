@@ -1,0 +1,12 @@
+{
+  "name": "hecom-clips-marketplace",
+  "owner": {"name": "Bluemaprod"},
+  "metadata": {"description": "H-Ecom Clips: short vertical clips with Tunisian Derja subtitles from H-Ecom courses and lives."},
+  "plugins": [
+    {
+      "name": "hecom-clips",
+      "source": "./plugins/hecom-clips",
+      "description": "Selects, cuts, subtitles (Tunisian Derja) and renders H-Ecom clips from course chapters and live sessions."
+    }
+  ]
+}

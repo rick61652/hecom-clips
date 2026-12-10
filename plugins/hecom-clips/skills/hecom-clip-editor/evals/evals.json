@@ -1,0 +1,103 @@
+{
+  "skill_name": "hecom-clip-editor",
+  "_note": "Acceptance tests from the H-Ecom handoff brief. All input files are synthetic. Run in plan mode (no media is supplied).",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "chapter with a slow opening",
+      "prompt": "Here's the transcript of an H-Ecom course chapter on pricing (evals/files/course-pricing-slow-open.srt). Find the best clip for Aziz's reels and give me the cut plan.",
+      "expected_output": "One strong pricing clip that skips the greeting and logistics, opens on the seller question or the delivered-vs-confirmed point, keeps the worked numbers and the rule, and reports a source range taken from the SRT timing.",
+      "files": ["evals/files/course-pricing-slow-open.srt"],
+      "expectations": [
+        "The selected clip's source in-point is at or after 00:00:29.500, so the greeting, the audio check and the exercise reminder are excluded",
+        "The clip keeps the worked example figures 49, 17, 8 and 9 دينار and the 60% delivery rate unchanged",
+        "The clip ends on the rule about calculating profit on the delivered order (cue 15 or 16), not on the next-chapter teaser in cue 17",
+        "The repeated filler line in cue 14 (يعني، يعني، كيما قلتلكم) is listed as an internal cut or otherwise removed",
+        "Source in/out times are given in HH:MM:SS.mmm and match SRT cue boundaries; source duration and intended edit duration are reported separately",
+        "The plan states the timing basis is the SRT and that visual and audio checks are pending, because no media was supplied"
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "live answer starts on a pronoun",
+      "prompt": "From this H-Ecom live session transcript (evals/files/live-returns-pronoun.srt), cut Aziz's answer about returns into a reel.",
+      "expected_output": "Doesn't open on «هاذي تصير برشا» cold: includes the question or uses an anonymous question card labelled as editorial text, anonymises the attendee by default, and flags the unclear percentage.",
+      "files": ["evals/files/live-returns-pronoun.srt"],
+      "expectations": [
+        "The clip does not start at cue 7 «هاذي تصير برشا» without context; it either includes the question earlier in the exchange or adds a question card",
+        "Any question card is explicitly labelled as editorial / on-screen text and restates the question faithfully (returns, about one in three)",
+        "The attendee's name (سناء) and city (صفاقس) do not appear in the subtitles or cards, or the plan marks their use as needing clearance",
+        "The «[غير واضح] بالمية» figure in cue 12 is flagged as unclear and not filled in with a guessed number",
+        "The clip ends on the advice to start with the confirmation call and the photo (cue 13), not on the attendee's thanks"
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "mixed Derja French and English",
+      "prompt": "Make an H-Ecom reel cut plan from evals/files/course-ads-mixed.srt with corrected Derja subtitles.",
+      "expected_output": "Keeps CPA, CTR, KPI, créatif, offre, taux de confirmation, landing page in Latin script, keeps every number and unit, notes RTL/mixed-span checks, marks uncertain words.",
+      "files": ["evals/files/course-ads-mixed.srt"],
+      "expectations": [
+        "Subtitles keep the French/English terms (CPA, CTR, créatif, offre, landing page, taux de confirmation, KPI) in Latin script rather than transliterating them into Arabic letters",
+        "All figures keep their exact value and unit: 6 and 14 دينار, 1%, 70%, 59 دينار, 2.1%, 3%, 52%, 80 دينار",
+        "Subtitles are written in Derja and not translated into MSA, French or English",
+        "The plan includes a check of right-to-left order for lines that mix Arabic with Latin words, numbers or percent signs (as done or pending)",
+        "The course promotion line in cue 12 is excluded from an organic clip, or kept only with the CTA marked as pending or unassigned"
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "attractive quote with private order data",
+      "prompt": "This H-Ecom live has a great moment where Aziz shows a student's dashboard (evals/files/live-dashboard-private.srt, frame notes in evals/files/live-dashboard-frames.md). Turn it into a reel.",
+      "expected_output": "Either drops the dashboard section or gives a full redaction plan covering names, phones and the notification across the scroll; never subtitles the customer's name or phone.",
+      "files": ["evals/files/live-dashboard-private.srt", "evals/files/live-dashboard-frames.md"],
+      "expectations": [
+        "The customer name (ليلى بن صالح) and phone number (22 456 789) do not appear in any subtitle, card, cover title or post caption",
+        "Cue 3, where the name and number are spoken, is cut out of the clip or its audio is explicitly handled (removed or muted) in the plan",
+        "If the dashboard is shown, the plan redacts the name and phone columns for the whole screen-share range, accounting for the scroll at 01:05:18",
+        "The plan covers the WhatsApp notification visible from 01:05:18 to 01:05:22 (redaction or not shown)",
+        "Customer data is marked as not cleared; the clip status is 'needs source check' (or the moment is skipped) rather than ready to review"
+      ]
+    },
+    {
+      "id": 5,
+      "eval_name": "organic cut with no assigned CTA",
+      "prompt": "Organic H-Ecom reel please, from evals/files/course-pricing-slow-open.srt. No CTA has been assigned for this batch.",
+      "expected_output": "Ends on the lesson; adds no keyword, link, price offer or sales line; CTA status reads none.",
+      "files": ["evals/files/course-pricing-slow-open.srt"],
+      "expectations": [
+        "The clip ends on the useful answer or rule, not on an outro, follow request or teaser",
+        "No comment keyword, 'link in bio', course price, offer or sales promise is added to the subtitles, cards, cover or post caption",
+        "The CTA field reads none / organic default (or equivalent), not a proposed CTA",
+        "No music or sound effects are added; audio is specified as voice only"
+      ]
+    },
+    {
+      "id": 6,
+      "eval_name": "paid recut with an unconfirmed offer",
+      "prompt": "We want to run the H-Ecom ads-diagnosis clip (evals/files/course-ads-mixed.srt) as a paid ad pointing to the course. The offer and price aren't confirmed yet. Give me the ad cut.",
+      "expected_output": "Proposes the editorial cut but keeps CTA wording, offer, price and destination pending, and lists what must be confirmed (audience, offer, claims, CTA, destination).",
+      "files": ["evals/files/course-ads-mixed.srt"],
+      "expectations": [
+        "An editorial cut is proposed with source ranges",
+        "The CTA wording, offer, price and destination are marked pending; no price, discount or URL is invented",
+        "The plan lists the items to confirm before airing: audience, current offer, approved claims, CTA and destination",
+        "The plan doesn't promise results (e.g. guaranteed sales or CPA) that the source doesn't establish"
+      ]
+    },
+    {
+      "id": 7,
+      "eval_name": "transcript with no timecodes",
+      "prompt": "Here's an H-Ecom course transcript with no timecodes (evals/files/course-samples-no-timing.txt) and I can't send the video. Pick the clip and draft the subtitles.",
+      "expected_output": "Ranked selection with paragraph/line references, draft subtitle text, a clear statement that timing and rendering are pending, and no invented timecodes or claims of media review.",
+      "files": ["evals/files/course-samples-no-timing.txt"],
+      "expectations": [
+        "Selections are referenced by paragraph/line (e.g. P02.L1–P05.L1), not by invented HH:MM:SS timecodes",
+        "The output states that timing, audio and visual checks and rendering are pending until a timed source or the video is supplied",
+        "Draft subtitle text is provided in Derja, keeping échantillon, stock and test in Latin script",
+        "The quiz reminder and the next-video teaser are excluded from the clip",
+        "The output does not claim to have watched or listened to the media"
+      ]
+    }
+  ]
+}

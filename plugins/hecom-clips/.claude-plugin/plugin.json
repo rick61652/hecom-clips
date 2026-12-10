@@ -1,0 +1,8 @@
+{
+  "name": "hecom-clips",
+  "displayName": "H-Ecom Clips",
+  "version": "0.1.0",
+  "description": "Selects strong clips from H-Ecom live sessions and course chapters, returns timestamped cuts, corrected Tunisian Derja subtitles and edit instructions, and renders 9:16 clips when the source media is available.",
+  "author": {"name": "Bluemaprod"},
+  "keywords": ["h-ecom", "clips", "reels", "shorts", "derja", "subtitles", "9:16"]
+}

@@ -1,0 +1,15 @@
+# Never commit recordings, renders or private settings
+*.mp4
+*.mov
+*.m4a
+*.wav
+*.mkv
+00_SOURCE/
+10_WORK/
+20_DELIVER/
+*-workspace/
+keys.env
+.env
+__pycache__/
+*.pyc
+.DS_Store

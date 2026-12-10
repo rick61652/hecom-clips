@@ -1,0 +1,72 @@
+# H-Ecom Clips
+
+Turn H-Ecom course chapters and live sessions into short vertical clips (Reels, TikTok, Shorts)
+with Tunisian Derja subtitles, chosen and cut the way a good editor would, in H-Ecom's style.
+
+You talk to Claude. Claude does the rest: it finds the strongest moments, cuts them, frames them
+for a phone, writes the subtitles, renders the files and tells you what still needs your eyes.
+
+---
+
+## What you need
+
+- A **Claude Pro** (or higher) subscription, with the **Claude desktop app** (Mac or Windows).
+- About 15 minutes for the first setup.
+- Two accounts you create during setup. Claude walks you through both:
+  - **AssemblyAI**: a timed transcript, so Claude can find and cut the right moments. Pay as you
+    go.
+  - **Punica (Fennec)**: Tunisian speech recognition for clean Derja subtitles.
+
+## Install (one time)
+
+1. On this GitHub page, click **Code → Download ZIP**, then unzip it into your **Documents**
+   folder. You'll get a folder called `hecom-clips`.
+2. Open the Claude desktop app, go to the **Code** tab, and choose the `hecom-clips` folder.
+3. Type: **"Set me up"** (or «سيتابيلي الكيت»).
+
+Claude checks your computer, installs what's missing, creates a **H-Ecom Clips** folder in your
+Documents, and helps you connect the two accounts. Keys are saved privately on your computer,
+never in the chat.
+
+## Every day
+
+Put a recording in `Documents/H-Ecom Clips/00_SOURCE`, open this kit in Claude's Code tab, and
+say for example:
+
+- "Make clips from the pricing chapter"
+- «طلّعلي 10 كليبات من اللايف متاع البارح»
+- "Find the best answers in last week's live and render the top 3"
+
+Your clips land in `Documents/H-Ecom Clips/20_DELIVER/`. For each clip you get:
+
+| File | Use |
+|---|---|
+| `…-subtitled.mp4` | Ready to post, with burned-in Derja subtitles |
+| `…-master.mp4` | Clean version with no text, for re-editing or cross-posting |
+| `….srt` | The subtitles as a file, for platforms that take them |
+| `clip-plan.md` | Why each clip was chosen, exact cut times, and anything still to check |
+
+Your original recordings are never changed or deleted.
+
+## Updating
+
+Download the ZIP again and replace the `hecom-clips` folder. Your recordings, clips, settings and
+keys live outside it, so nothing is lost.
+
+---
+
+## En bref (FR)
+
+1. **Code → Download ZIP**, puis décompressez dans *Documents*.
+2. Ouvrez l'app Claude, onglet **Code**, et choisissez le dossier `hecom-clips`.
+3. Écrivez **« Installe-moi le kit »**. Claude s'occupe du reste et vous guide pour les deux comptes
+   (AssemblyAI et Punica).
+4. Ensuite, déposez vos enregistrements dans `Documents/H-Ecom Clips/00_SOURCE` et dites
+   « Fais-moi des clips de ce live ». Les clips arrivent dans `20_DELIVER`.
+
+---
+
+<sub>For editors: the clip rules live in
+`plugins/hecom-clips/skills/hecom-clip-editor/references/`. The skill also works on its own in
+Claude (upload the `hecom-clip-editor` folder as a custom skill) to produce cut plans from
+transcripts.</sub>
