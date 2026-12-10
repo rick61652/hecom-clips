@@ -19,6 +19,22 @@ for a phone, writes the subtitles, renders the files and tells you what still ne
 
 ## Install (one time)
 
+**Fastest:** open the Claude desktop app, click the **Code** tab, choose your **Documents** folder,
+then paste this whole prompt and press Enter. Claude downloads the kit and sets everything up.
+
+```text
+Set up the H-Ecom Clips kit for me from https://github.com/rick61652/hecom-clips
+
+1. Download it into my Documents folder as a folder named hecom-clips. Use git clone if Git is available. Otherwise download and extract https://github.com/rick61652/hecom-clips/archive/refs/heads/main.zip and rename the folder to hecom-clips.
+2. Read hecom-clips/CLAUDE.md and follow its setup guide from start to finish: install anything missing, create my H-Ecom Clips workspace, download the caption font, and walk me through connecting Groq and Punica one step at a time.
+3. Never ask me to paste a key into this chat. Use the private keys file the kit opens for me.
+4. When everything is ready, make one test clip with me, then tell me how to open the kit next time.
+
+I'm on Windows and I'm not technical: do everything yourself, ask me one question at a time, and keep it simple.
+```
+
+**Or by hand:**
+
 1. On this GitHub page, click **Code → Download ZIP**.
 2. In **Downloads**, right-click `hecom-clips-main.zip` → **Extract All…** → **Browse…** →
    **Documents** → **Extract**. Rename the new folder to `hecom-clips`.

@@ -8,6 +8,27 @@ About 15 minutes, once. You only click and paste. Claude does everything technic
 - A **Claude Pro** (or higher) plan and the **Claude desktop app**: [claude.ai/download](https://claude.ai/download).
 - A Google account or an email address, to open two free accounts during setup (Groq and Punica).
 
+## Fastest way: paste one prompt
+
+1. Open the Claude desktop app, click the **Code** tab and choose your **Documents** folder.
+2. Copy this whole prompt, paste it into Claude and press Enter:
+
+```text
+Set up the H-Ecom Clips kit for me from https://github.com/rick61652/hecom-clips
+
+1. Download it into my Documents folder as a folder named hecom-clips. Use git clone if Git is available. Otherwise download and extract https://github.com/rick61652/hecom-clips/archive/refs/heads/main.zip and rename the folder to hecom-clips.
+2. Read hecom-clips/CLAUDE.md and follow its setup guide from start to finish: install anything missing, create my H-Ecom Clips workspace, download the caption font, and walk me through connecting Groq and Punica one step at a time.
+3. Never ask me to paste a key into this chat. Use the private keys file the kit opens for me.
+4. When everything is ready, make one test clip with me, then tell me how to open the kit next time.
+
+I'm on Windows and I'm not technical: do everything yourself, ask me one question at a time, and keep it simple.
+```
+
+3. Follow along: click **Yes** if Windows asks for permission, and create the Groq and Punica keys
+   when Claude asks. Then skip to [4. Make clips](#4-make-clips).
+
+The steps below do the same thing by hand.
+
 ## 1. Download the kit
 
 1. On the GitHub page, click the green **Code** button, then **Download ZIP**.
