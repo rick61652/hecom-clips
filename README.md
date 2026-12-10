@@ -13,8 +13,8 @@ for a phone, writes the subtitles, renders the files and tells you what still ne
 - A **Claude Pro** (or higher) subscription, with the **Claude desktop app** (Mac or Windows).
 - About 15 minutes for the first setup.
 - Two accounts you create during setup. Claude walks you through both:
-  - **AssemblyAI**: a timed transcript, so Claude can find and cut the right moments. Pay as you
-    go.
+  - **Groq**: fast Whisper transcription with exact timings, so Claude can find and cut the right
+    moments. It has a free tier, and you pay as you go beyond it.
   - **Punica (Fennec)**: Tunisian speech recognition for clean Derja subtitles.
 
 ## Install (one time)
@@ -60,7 +60,7 @@ keys live outside it, so nothing is lost.
 1. **Code → Download ZIP**, puis décompressez dans *Documents*.
 2. Ouvrez l'app Claude, onglet **Code**, et choisissez le dossier `hecom-clips`.
 3. Écrivez **« Installe-moi le kit »**. Claude s'occupe du reste et vous guide pour les deux comptes
-   (AssemblyAI et Punica).
+   (Groq et Punica).
 4. Ensuite, déposez vos enregistrements dans `Documents/H-Ecom Clips/00_SOURCE` et dites
    « Fais-moi des clips de ce live ». Les clips arrivent dans `20_DELIVER`.
 

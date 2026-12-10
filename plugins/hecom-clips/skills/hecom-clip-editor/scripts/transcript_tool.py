@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Normalise a transcript into numbered, citable lines.
 
-Reads: SRT, VTT, AssemblyAI JSON (transcript or sentences), or plain text (no timing).
+Reads: SRT, VTT, the kit's transcript.json (Groq/Whisper segments), AssemblyAI JSON, or plain text (no timing).
 Prints one line per cue/sentence:
   timed:    L0042 [00:12:03.400 → 00:12:06.100] (A) text
   untimed:  P04.L2 text          (paragraph 4, line 2; timing pending)
@@ -56,7 +56,11 @@ def parse_cues(text):
     return out
 
 
-def parse_assemblyai(data):
+def parse_json(data):
+    if data.get("segments"):  # kit transcript.json / Whisper verbose_json: seconds
+        return [{"start": float(s["start"]), "end": float(s["end"]), "speaker": s.get("speaker"),
+                 "text": s["text"].strip()} for s in data["segments"] if s.get("text", "").strip()]
+    # AssemblyAI exports (milliseconds)
     items = data.get("sentences") or data.get("utterances") or data.get("paragraphs")
     if items:
         return [{"start": s["start"] / 1000, "end": s["end"] / 1000, "speaker": s.get("speaker"),
@@ -80,7 +84,7 @@ def load(path):
     p = Path(path)
     raw = p.read_text(encoding="utf-8-sig")
     if p.suffix.lower() == ".json":
-        return "timed", parse_assemblyai(json.loads(raw))
+        return "timed", parse_json(json.loads(raw))
     if p.suffix.lower() in (".srt", ".vtt") or "-->" in raw[:2000]:
         return "timed", parse_cues(raw)
     paras = [x.strip() for x in re.split(r"\n\s*\n", raw.replace("\r", "")) if x.strip()]

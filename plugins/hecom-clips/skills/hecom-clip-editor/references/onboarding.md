@@ -30,27 +30,56 @@ chose another place). Show them the folder and its `READ ME FIRST.txt`.
 Run `hecom.py fonts`. It downloads IBM Plex Sans Arabic (free, OFL licence) into `brand/fonts`.
 If the download is blocked, follow the error's link and download it together with the user.
 
-## Step 4: AssemblyAI, for finding clips (`assemblyai`)
-Explain: "AssemblyAI turns a long recording into a timed transcript so I can find the best moments
-and cut on exact times. You pay as you go on their site; check their current pricing."
-1. Ask them to create an account at https://www.assemblyai.com and open the API key page in
-   their dashboard.
-2. Run `hecom.py keys`. It opens a private file (TextEdit on Mac, Notepad on Windows). Ask them
-   to paste the key right after `ASSEMBLYAI_API_KEY=`, then save and close.
-3. Run `hecom.py verify ASSEMBLYAI_API_KEY`. If it fails, have them re-copy the key.
+## Step 4: Groq, for finding clips (`groq`)
+Explain: "Groq runs Whisper, a speech-to-text model, very fast. It turns a long recording into a
+timed transcript so I can find the best moments and cut on exact times. There's a free tier with
+an hourly limit, and paid usage beyond it; check their current pricing."
+Walk them through it one small step at a time, waiting for "done" (or a question) after each step
+before moving on:
 
-**Never ask for a key in chat.** If they paste one anyway, don't repeat it. Tell them to delete it
-from the chat and create a new key on the provider's site, because chat text isn't a safe place
-for secrets.
+1. **Open the site.** Give them the link https://console.groq.com and ask them to open it in their
+   browser.
+2. **Sign up.** "Click **Sign up** (or **Log in**). The quickest way is *Continue with Google*. With
+   an email address instead, Groq sends a sign-in link, so open your inbox and click it."
+3. **Find the keys page.** "Once you're in, look for **API Keys** in the menu on the left. If you
+   don't see a menu, the direct link is https://console.groq.com/keys."
+4. **Create the key.** "Click **Create API Key**, name it `hecom-clips`, and click **Submit**."
+5. **Copy it right away.** "Groq shows the key **only once**: a long code that starts with
+   `gsk_`. Click the copy button next to it. Don't close that window until we've saved it."
+6. **Open the private keys file.** Run `hecom.py keys`. It opens a small private file on their
+   computer (TextEdit on Mac, Notepad on Windows). Tell them: "A file just opened with a line
+   `GROQ_API_KEY=`. Click right after the `=` sign and paste (⌘V on Mac, Ctrl+V on Windows).
+   No spaces and no quotes, just the code."
+7. **Save and close.** "Save (⌘S / Ctrl+S) and close the file, then tell me 'done'." Don't ask
+   what they pasted.
+8. **Check it.** Run `hecom.py verify GROQ_API_KEY`.
+   - `verified` → "Groq is connected ✅" and `record groq done` (verify records it automatically).
+   - "not saved yet" → the file wasn't saved, or the paste landed on another line. Run `keys`
+     again and have them check that the code sits right after `GROQ_API_KEY=` on the same line.
+   - "refused the key (HTTP 401)" → part of the code is missing. If they still have the Groq
+     window, copy it again. If not, create a new key (step 4). The old one can be deleted on the
+     same page.
+   - "could not reach the service" → check the internet connection and retry.
+
+If they get stuck on the website, ask what they see on screen (or for a screenshot) and guide them
+from there. Don't guess button names that aren't on their screen.
+
+**Never ask for a key in chat.** If they paste one anyway, don't repeat it. Tell them to delete the
+message and create a new key on the provider's site (and delete the old one), because chat text
+isn't a safe place for secrets.
 
 ## Step 5: Punica Fennec, for Derja subtitles (`punica`)
 Explain: "Fennec is a Tunisian speech model. It writes Derja properly and keeps French words in
 French letters, so your subtitles need far fewer fixes."
-1. Ask them to create an account at https://punica.tn and create an API key.
-2. Run `hecom.py keys` again (the same file opens) and have them paste it after `PUNICA_API_KEY=`.
-3. Run `hecom.py verify PUNICA_API_KEY`.
+Same rhythm as Groq, one step at a time:
+1. Ask them to open https://punica.tn, create an account, and find the API keys page in their
+   account area. Ask what they see if it isn't obvious.
+2. Create a key, copy it, and keep the window open.
+3. Run `hecom.py keys` (the same private file opens). Paste right after `PUNICA_API_KEY=`, then
+   save and close.
+4. Run `hecom.py verify PUNICA_API_KEY` and handle the result as for Groq.
 
-If they want to skip it: `record punica skipped`. Subtitles then come from AssemblyAI text, and
+If they want to skip it: `record punica skipped`. Subtitles then come from the Whisper text, and
 more words will be flagged for checking.
 
 ## Step 6: Brand assets (`brand-assets`, may stay pending)

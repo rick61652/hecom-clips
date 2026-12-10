@@ -9,7 +9,7 @@ skill's `scripts/` folder. Run them yourself; the user never types commands.
 ```
 H-Ecom Clips/
   00_SOURCE/            recordings (never modified, never deleted)
-  10_WORK/<job>/        transcripts, sentences.json, fennec_*.json, frames, plan JSONs
+  10_WORK/<job>/        transcript.json, lines.txt, fennec_*.json, frames, plan JSONs
   20_DELIVER/<job>/     <stem>-master.mp4, <stem>-subtitled.mp4, <stem>.srt, <stem>-sheet.jpg, report
   brand/fonts|logo|music  approved assets only
   settings.json         approved choices; read it before every job and respect "status"
@@ -20,25 +20,29 @@ H-Ecom Clips/
 ## 1. Transcribe
 
 ```bash
-python3 scripts/transcribe.py assemblyai "<source>" --out "<ws>/10_WORK/<job>"
-python3 scripts/transcript_tool.py "<ws>/10_WORK/<job>/sentences.json" > "<ws>/10_WORK/<job>/lines.txt"
+python3 scripts/transcribe.py groq "<source>" --out "<ws>/10_WORK/<job>"
+python3 scripts/transcript_tool.py "<ws>/10_WORK/<job>/transcript.json" > "<ws>/10_WORK/<job>/lines.txt"
 ```
 
-Read `lines.txt` to find candidates. It's AssemblyAI's Arabic ASR, which is good enough to *find*
-moments and get exact times, but not to subtitle Derja. For each selected clip, get the Derja text
+Read `lines.txt` to find candidates. It's Whisper large-v3 (hosted on Groq), with word times,
+which is good enough to *find* moments and get exact times, but not to subtitle Derja. Whisper
+often writes French words in Arabic letters and has no speaker labels. In lives, work out who is
+speaking from the content, and say so when it's uncertain. Long recordings are split at pauses
+into ~10-minute pieces and stitched back on the original timeline. A free Groq account has an
+hourly audio limit, so the script waits and retries when it hits it. For each selected clip, get the Derja text
 from Fennec over the clip's source range:
 
 ```bash
-python3 scripts/transcribe.py fennec "<source>" --sentences "<ws>/10_WORK/<job>/sentences.json" \
+python3 scripts/transcribe.py fennec "<source>" --transcript "<ws>/10_WORK/<job>/transcript.json" \
   --from 00:12:03.4 --to 00:12:58.0 --out "<ws>/10_WORK/<job>"
 ```
 
 Write the captions from `fennec_text`, checked against the audio and the rules in
-`caption-and-review-checklist.md`. If Fennec fails on a chunk, or no Punica key is set, use the ASR
+`caption-and-review-checklist.md`. If Fennec fails on a chunk, or no Punica key is set, use the Whisper
 text and mark every uncertain word `⟦…?⟧`. `render_clip.py` refuses to burn a caption that still
 has a `⟦`.
 
-If the batch arrives with its own SRT/VTT, skip AssemblyAI and run `transcript_tool.py` on that
+If the batch arrives with its own SRT/VTT, skip the Groq step and run `transcript_tool.py` on that
 file instead.
 
 ## 2. Look before you crop
