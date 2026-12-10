@@ -74,21 +74,7 @@ from there. Don't guess button names that aren't on their screen.
 message and create a new key on the provider's site (and delete the old one), because chat text
 isn't a safe place for secrets.
 
-## Step 5: Punica Fennec, for Derja subtitles (`punica`)
-Explain: "Fennec is a Tunisian speech model. It writes Derja properly and keeps French words in
-French letters, so your subtitles need far fewer fixes."
-Same rhythm as Groq, one step at a time:
-1. Ask them to open https://punica.tn, create an account, and find the API keys page in their
-   account area. Ask what they see if it isn't obvious.
-2. Create a key, copy it, and keep the window open.
-3. Run `hecom.py keys` (the same private file opens). Paste right after `PUNICA_API_KEY=`, then
-   save and close.
-4. Run `hecom.py verify PUNICA_API_KEY` and handle the result as for Groq.
-
-If they want to skip it: `record punica skipped`. Subtitles then come from the Whisper text, and
-more words will be flagged for checking.
-
-## Step 6: Brand assets (`brand-assets`, may stay pending)
+## Step 5: Brand assets (`brand-assets`, may stay pending)
 Ask, one at a time, whether they have:
 - the official HEC logo file (transparent PNG or SVG) → `brand/logo/`
 - an official colour palette, or approval of the sample blues `#0B249D` / `#387FF6`
@@ -98,7 +84,7 @@ Ask, one at a time, whether they have:
 Record each answer in `settings.json`: set `status` to `"approved"` with the value. Anything
 unanswered stays `"proposed"`. This step can stay pending, because clips work without it.
 
-## Step 7: First test (`first-test`)
+## Step 6: First test (`first-test`)
 Ask for one short recording, ideally a 5–15-minute course chapter, placed in `00_SOURCE/`. Then
 run the whole flow from `SKILL.md` for **one** clip: transcribe, pick, plan, render, review. Show
 them:

@@ -12,10 +12,9 @@ for a phone, writes the subtitles, renders the files and tells you what still ne
 
 - A **Claude Pro** (or higher) subscription, with the **Claude desktop app** (Windows or Mac).
 - About 15 minutes for the first setup.
-- Two accounts you create during setup. Claude walks you through both:
-  - **Groq**: fast Whisper transcription with exact timings, so Claude can find and cut the right
-    moments. It has a free tier, and you pay as you go beyond it.
-  - **Punica (Fennec)**: Tunisian speech recognition for clean Derja subtitles.
+- A free **Groq** account, created during setup with Claude's help. Groq runs Whisper, which
+  transcribes your recordings with exact timings so Claude can find and cut the right moments.
+  It has a free tier, and you pay as you go beyond it.
 
 ## Install (one time)
 
@@ -26,8 +25,8 @@ then paste this whole prompt and press Enter. Claude downloads the kit and sets 
 Set up the H-Ecom Clips kit for me from https://github.com/rick61652/hecom-clips
 
 1. Download it into my Documents folder as a folder named hecom-clips. Use git clone if Git is available. Otherwise download and extract https://github.com/rick61652/hecom-clips/archive/refs/heads/main.zip and rename the folder to hecom-clips.
-2. Read hecom-clips/CLAUDE.md and follow its setup guide from start to finish: install anything missing, create my H-Ecom Clips workspace, download the caption font, and walk me through connecting Groq and Punica one step at a time.
-3. Never ask me to paste a key into this chat. Use the private keys file the kit opens for me.
+2. Read hecom-clips/CLAUDE.md and follow its setup guide from start to finish: install anything missing, create my H-Ecom Clips workspace, download the caption font, and walk me through connecting Groq one step at a time.
+3. Never ask me to paste my key into this chat. Use the private keys file the kit opens for me.
 4. When everything is ready, make one test clip with me, then tell me how to open the kit next time.
 
 I'm on Windows and I'm not technical: do everything yourself, ask me one question at a time, and keep it simple.
@@ -45,7 +44,7 @@ Step-by-step guide with screens and fixes: **[docs/INSTALL.md](docs/INSTALL.md)*
 picture of how the kit works: **[H-Ecom Clips Playbook (PDF)](docs/H-Ecom-Clips-Playbook.pdf)**.
 
 Claude checks your computer, installs what's missing, creates a **H-Ecom Clips** folder in your
-Documents, and helps you connect the two accounts. Keys are saved privately on your computer,
+Documents, and helps you connect your Groq account. Keys are saved privately on your computer,
 never in the chat ([docs/CONNECTIONS.md](docs/CONNECTIONS.md)).
 
 ## Every day
@@ -79,8 +78,8 @@ keys live outside it, so nothing is lost.
 
 1. **Code → Download ZIP**, puis clic droit sur le ZIP → **Extraire tout…** vers *Documents*, et renommez le dossier `hecom-clips-main` en `hecom-clips`.
 2. Ouvrez l'app Claude, onglet **Code**, et choisissez le dossier `hecom-clips`.
-3. Écrivez **« Installe-moi le kit »**. Claude s'occupe du reste et vous guide pour les deux comptes
-   (Groq et Punica).
+3. Écrivez **« Installe-moi le kit »**. Claude s'occupe du reste et vous guide pour
+   créer votre compte Groq.
 4. Ensuite, déposez vos enregistrements dans `Documents/H-Ecom Clips/00_SOURCE` et dites
    « Fais-moi des clips de ce live ». Les clips arrivent dans `20_DELIVER`.
 

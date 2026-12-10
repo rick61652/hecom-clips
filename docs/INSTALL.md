@@ -6,7 +6,7 @@ About 15 minutes, once. You only click and paste. Claude does everything technic
 
 - A Windows 10 or 11 computer with an internet connection.
 - A **Claude Pro** (or higher) plan and the **Claude desktop app**: [claude.ai/download](https://claude.ai/download).
-- A Google account or an email address, to open two free accounts during setup (Groq and Punica).
+- A Google account or an email address, to open a free Groq account during setup.
 
 ## Fastest way: paste one prompt
 
@@ -17,15 +17,15 @@ About 15 minutes, once. You only click and paste. Claude does everything technic
 Set up the H-Ecom Clips kit for me from https://github.com/rick61652/hecom-clips
 
 1. Download it into my Documents folder as a folder named hecom-clips. Use git clone if Git is available. Otherwise download and extract https://github.com/rick61652/hecom-clips/archive/refs/heads/main.zip and rename the folder to hecom-clips.
-2. Read hecom-clips/CLAUDE.md and follow its setup guide from start to finish: install anything missing, create my H-Ecom Clips workspace, download the caption font, and walk me through connecting Groq and Punica one step at a time.
-3. Never ask me to paste a key into this chat. Use the private keys file the kit opens for me.
+2. Read hecom-clips/CLAUDE.md and follow its setup guide from start to finish: install anything missing, create my H-Ecom Clips workspace, download the caption font, and walk me through connecting Groq one step at a time.
+3. Never ask me to paste my key into this chat. Use the private keys file the kit opens for me.
 4. When everything is ready, make one test clip with me, then tell me how to open the kit next time.
 
 I'm on Windows and I'm not technical: do everything yourself, ask me one question at a time, and keep it simple.
 ```
 
-3. Follow along: click **Yes** if Windows asks for permission, and create the Groq and Punica keys
-   when Claude asks. Then skip to [4. Make clips](#4-make-clips).
+3. Follow along: click **Yes** if Windows asks for permission, and create your Groq key when
+   Claude asks. Then skip to [4. Make clips](#4-make-clips).
 
 The steps below do the same thing by hand.
 
@@ -57,11 +57,10 @@ time:
 | Workspace | Creates `Documents\H-Ecom Clips` with its folders | Say yes, or pick another place |
 | Font | Downloads the caption font (IBM Plex Sans Arabic, free) | Nothing |
 | Groq | Guides you to create a Groq key | Sign up, copy the key, paste it into the private file Claude opens |
-| Punica | Same for the Punica (Fennec) key | Same |
 | Brand | Asks for your official logo, colours, font, and any music or CTAs | Send what you have; the rest stays on safe defaults |
 | First test | Makes one clip from a short recording | Watch it and say what to change |
 
-Keys go into a private file on your computer, never into the chat. Details:
+Your key goes into a private file on your computer, never into the chat. Details:
 [CONNECTIONS.md](CONNECTIONS.md).
 
 If you stop halfway, open the kit again and say **Set me up**. Claude continues where you left off.

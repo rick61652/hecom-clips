@@ -70,8 +70,8 @@ _windows_tool_path()
 CONFIG_DIR = Path(os.environ.get("HECOM_CONFIG_DIR", Path.home() / ".config" / "hecom-clips"))
 CONFIG = CONFIG_DIR / "config.json"
 KEYS = CONFIG_DIR / "keys.env"
-KEY_NAMES = ("GROQ_API_KEY", "PUNICA_API_KEY")
-STEPS = ("tools", "workspace", "fonts", "groq", "punica", "first-test", "brand-assets")
+KEY_NAMES = ("GROQ_API_KEY",)
+STEPS = ("tools", "workspace", "fonts", "groq", "first-test", "brand-assets")
 FOLDERS = ("00_SOURCE", "10_WORK", "20_DELIVER", "brand/fonts", "brand/logo", "brand/music")
 FONT_FAMILY = "IBM Plex Sans Arabic"
 FONT_FILES = ("IBMPlexSansArabic-SemiBold.ttf", "IBMPlexSansArabic-Bold.ttf")
@@ -235,14 +235,12 @@ def cmd_keys():
     CONFIG_DIR.mkdir(parents=True, exist_ok=True)
     if not KEYS.exists():
         KEYS.write_text(
-            "# H-Ecom Clips private keys. Paste each key right after the = sign (no spaces, no quotes),\n"
+            "# H-Ecom Clips private key. Paste the key right after the = sign (no spaces, no quotes),\n"
             "# then save (Cmd+S on Mac / Ctrl+S on Windows) and close this file.\n"
             "# Never share this file or paste keys into a chat.\n"
             "#\n"
             "# Groq key: console.groq.com -> API Keys -> Create API Key (starts with gsk_)\n"
-            "GROQ_API_KEY=\n"
-            "# Punica key: punica.tn -> your account -> API keys\n"
-            "PUNICA_API_KEY=\n", encoding="utf-8")
+            "GROQ_API_KEY=\n", encoding="utf-8")
     try:
         os.chmod(KEYS, 0o600)
     except OSError:
@@ -265,7 +263,6 @@ def cmd_verify(name):
         raise SystemExit(f"{name} is not saved yet. Run 'keys', paste it, save the file, then verify again.")
     url, headers = {
         "GROQ_API_KEY": ("https://api.groq.com/openai/v1/models", {"Authorization": "Bearer " + key}),
-        "PUNICA_API_KEY": ("https://punica.tn/api/v1/models", {"Authorization": "Bearer " + key}),
     }[name]
     try:
         headers["User-Agent"] = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) hecom-clips"
@@ -275,7 +272,7 @@ def cmd_verify(name):
         raise SystemExit(f"{name}: the service refused the key (HTTP {e.code}). Check it was copied in full.")
     except (urllib.error.URLError, OSError):
         raise SystemExit(f"{name}: could not reach the service. Check the internet connection and retry.")
-    step = "groq" if name.startswith("GROQ") else "punica"
+    step = "groq"
     cfg = load_config()
     cfg.setdefault("steps", {})[step] = "done"
     save_config(cfg)

@@ -9,7 +9,7 @@ skill's `scripts/` folder. Run them yourself; the user never types commands.
 ```
 H-Ecom Clips/
   00_SOURCE/            recordings (never modified, never deleted)
-  10_WORK/<job>/        transcript.json, lines.txt, fennec_*.json, frames, plan JSONs
+  10_WORK/<job>/        transcript.json, lines.txt, frames, plan JSONs
   20_DELIVER/<job>/     <stem>-master.mp4, <stem>-subtitled.mp4, <stem>.srt, <stem>-sheet.jpg, report
   brand/fonts|logo|music  approved assets only
   settings.json         approved choices; read it before every job and respect "status"
@@ -20,27 +20,24 @@ H-Ecom Clips/
 ## 1. Transcribe
 
 ```bash
-python3 scripts/transcribe.py groq "<source>" --out "<ws>/10_WORK/<job>"
+python3 scripts/transcribe.py "<source>" --out "<ws>/10_WORK/<job>"
 python3 scripts/transcript_tool.py "<ws>/10_WORK/<job>/transcript.json" > "<ws>/10_WORK/<job>/lines.txt"
 ```
 
-Read `lines.txt` to find candidates. It's Whisper large-v3 (hosted on Groq), with word times,
-which is good enough to *find* moments and get exact times, but not to subtitle Derja. Whisper
-often writes French words in Arabic letters and has no speaker labels. In lives, work out who is
-speaking from the content, and say so when it's uncertain. Long recordings are split at pauses
-into ~10-minute pieces and stitched back on the original timeline. A free Groq account has an
-hourly audio limit, so the script waits and retries when it hits it. For each selected clip, get the Derja text
-from Fennec over the clip's source range:
+This sends the recording's audio to Groq (Whisper large-v3-turbo, Arabic, word timestamps) and
+writes `transcript.json`: every word with its time, plus `lines`, the words grouped at pauses.
+Read `lines.txt` to find candidates and cite its line numbers. A recording too big for one upload
+is sent in parts, cut at pauses, with times put back on the original timeline. If Groq's rate
+limit is reached, the script waits and retries by itself.
 
-```bash
-python3 scripts/transcribe.py fennec "<source>" --transcript "<ws>/10_WORK/<job>/transcript.json" \
-  --from 00:12:03.4 --to 00:12:58.0 --out "<ws>/10_WORK/<job>"
-```
-
-Write the captions from `fennec_text`, checked against the audio and the rules in
-`caption-and-review-checklist.md`. If Fennec fails on a chunk, or no Punica key is set, use the Whisper
-text and mark every uncertain word `⟦…?⟧`. `render_clip.py` refuses to burn a caption that still
-has a `⟦`.
+Whisper's text gives you the moments and exact times. It isn't final subtitle text: it can write
+French words in Arabic letters, misspell Derja and has no speaker labels. **You write the
+subtitles**: correct the words for each selected range following
+`caption-and-review-checklist.md` (Derja in Arabic script, French/English in Latin, exact numbers),
+and mark every word you can't confirm `⟦…?⟧` for the operator. `render_clip.py` refuses to burn a
+caption that still has a `⟦`. In lives, work out who is speaking from the content, and say so
+when it's uncertain. Take caption word timings from the `words` in `transcript.json`, shifted to
+final-cut time.
 
 If the batch arrives with its own SRT/VTT, skip the Groq step and run `transcript_tool.py` on that
 file instead.

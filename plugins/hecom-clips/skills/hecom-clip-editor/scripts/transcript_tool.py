@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Normalise a transcript into numbered, citable lines.
 
-Reads: SRT, VTT, the kit's transcript.json (Groq/Whisper segments), AssemblyAI JSON, or plain text (no timing).
+Reads: SRT, VTT, the kit's transcript.json (Groq Whisper), other Whisper JSON, or plain text (no timing).
 Prints one line per cue/sentence:
   timed:    L0042 [00:12:03.400 → 00:12:06.100] (A) text
   untimed:  P04.L2 text          (paragraph 4, line 2; timing pending)
@@ -63,7 +63,10 @@ def parse_cues(text):
 
 
 def parse_json(data):
-    if data.get("segments"):  # kit transcript.json / Whisper verbose_json: seconds
+    if data.get("lines"):  # the kit's transcript.json (transcribe.py): seconds
+        return [{"start": float(s["start"]), "end": float(s["end"]), "speaker": None,
+                 "text": s["text"].strip()} for s in data["lines"] if s.get("text", "").strip()]
+    if data.get("segments"):  # Whisper verbose_json: seconds
         return [{"start": float(s["start"]), "end": float(s["end"]), "speaker": s.get("speaker"),
                  "text": s["text"].strip()} for s in data["segments"] if s.get("text", "").strip()]
     # AssemblyAI exports (milliseconds)

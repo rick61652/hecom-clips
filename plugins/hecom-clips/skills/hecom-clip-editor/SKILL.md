@@ -50,9 +50,9 @@ job, say that visual and audio checks are pending.
 - Record the file name, the source type (**live** or **course**) and the timing basis (media
   timecode, SRT/VTT, ASR JSON, or none).
 - With media and no transcript, if the H-Ecom Clips kit is set up (`hecom.py status` shows a
-  workspace and a verified Groq key), transcribe with `scripts/transcribe.py groq`.
-  Later, get the Derja subtitle text for the chosen ranges with `transcribe.py fennec`. See
-  `references/render-mode.md`. If there are no keys, ask for an SRT/VTT or a transcript instead.
+  workspace and a verified Groq key), transcribe with `scripts/transcribe.py` (Groq Whisper).
+  You then write the corrected Derja subtitles yourself from that transcript. See
+  `references/render-mode.md`. If there's no key, ask for an SRT/VTT or a transcript instead.
 - Normalise the transcript with `python3 scripts/transcript_tool.py <file>`. It prints numbered
   lines with times, or paragraph/line references when the transcript has no times. Cite those
   references. **Never invent timecodes.** Without timing, use paragraph/line ranges such as
