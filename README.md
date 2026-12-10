@@ -10,7 +10,7 @@ for a phone, writes the subtitles, renders the files and tells you what still ne
 
 ## What you need
 
-- A **Claude Pro** (or higher) subscription, with the **Claude desktop app** (Mac or Windows).
+- A **Claude Pro** (or higher) subscription, with the **Claude desktop app** (Windows or Mac).
 - About 15 minutes for the first setup.
 - Two accounts you create during setup. Claude walks you through both:
   - **Groq**: fast Whisper transcription with exact timings, so Claude can find and cut the right
@@ -19,14 +19,18 @@ for a phone, writes the subtitles, renders the files and tells you what still ne
 
 ## Install (one time)
 
-1. On this GitHub page, click **Code → Download ZIP**, then unzip it into your **Documents**
-   folder. You'll get a folder called `hecom-clips-main`. Rename it to `hecom-clips`.
-2. Open the Claude desktop app, go to the **Code** tab, and choose the `hecom-clips` folder.
-3. Type: **"Set me up"** (or «سيتابيلي الكيت»).
+1. On this GitHub page, click **Code → Download ZIP**.
+2. In **Downloads**, right-click `hecom-clips-main.zip` → **Extract All…** → **Browse…** →
+   **Documents** → **Extract**. Rename the new folder to `hecom-clips`.
+3. Open the Claude desktop app, go to the **Code** tab, and choose the `hecom-clips` folder.
+4. Type: **"Set me up"** (or «سيتابيلي الكيت»).
+
+Step-by-step guide with screens and fixes: **[docs/INSTALL.md](docs/INSTALL.md)**. The full
+picture of how the kit works: **[H-Ecom Clips Playbook (PDF)](docs/H-Ecom-Clips-Playbook.pdf)**.
 
 Claude checks your computer, installs what's missing, creates a **H-Ecom Clips** folder in your
 Documents, and helps you connect the two accounts. Keys are saved privately on your computer,
-never in the chat.
+never in the chat ([docs/CONNECTIONS.md](docs/CONNECTIONS.md)).
 
 ## Every day
 
@@ -57,7 +61,7 @@ keys live outside it, so nothing is lost.
 
 ## En bref (FR)
 
-1. **Code → Download ZIP**, puis décompressez dans *Documents* et renommez le dossier `hecom-clips-main` en `hecom-clips`.
+1. **Code → Download ZIP**, puis clic droit sur le ZIP → **Extraire tout…** vers *Documents*, et renommez le dossier `hecom-clips-main` en `hecom-clips`.
 2. Ouvrez l'app Claude, onglet **Code**, et choisissez le dossier `hecom-clips`.
 3. Écrivez **« Installe-moi le kit »**. Claude s'occupe du reste et vous guide pour les deux comptes
    (Groq et Punica).

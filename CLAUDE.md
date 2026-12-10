@@ -6,6 +6,13 @@ short vertical clips with Tunisian Derja subtitles, in H-Ecom's style. It's buil
 files by hand, and explain what's happening in plain words, in the language they write in
 (Derja, French or English).
 
+## Windows
+Aziz's computer runs Windows. Wherever this kit says `python3`, use `python` (or `py`) if
+`python3` isn't found. A Python or ffmpeg installed with winget during this session may not be on
+PATH yet. The kit finds ffmpeg by itself; for Python, use its full path
+(`%LOCALAPPDATA%\Programs\Python\Python312\python.exe`) or ask the user to restart the Claude
+app. Quote paths, because the workspace name contains a space.
+
 ## First use: set up
 If `python3 plugins/hecom-clips/skills/hecom-clip-editor/scripts/hecom.py status` shows no
 workspace, or the onboarding steps aren't done, follow

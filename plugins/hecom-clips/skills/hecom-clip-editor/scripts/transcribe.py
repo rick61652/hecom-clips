@@ -71,14 +71,14 @@ def ffmpeg_audio(media, dest, start=None, dur=None, codec="mp3"):
         cmd += ["-t", f"{dur:.3f}"]
     cmd += ["-i", str(media), "-vn", "-ac", "1", "-ar", "16000"]
     cmd += ["-c:a", "libmp3lame", "-b:a", "64k"] if codec == "mp3" else ["-c:a", "pcm_s16le"]
-    r = subprocess.run(cmd + [str(dest)], capture_output=True, text=True)
+    r = subprocess.run(cmd + [str(dest)], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         die(f"could not read audio from {media}: {r.stderr[-400:]}")
 
 
 def duration(media):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
-                          str(media)], capture_output=True, text=True).stdout.strip()
+                          str(media)], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip()
     try:
         return float(out)
     except ValueError:
@@ -90,7 +90,8 @@ def split_points(media, total):
     if total <= PIECE * 1.2:
         return []
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(media), "-vn", "-af",
-                        "silencedetect=noise=-35dB:d=0.35", "-f", "null", "-"], capture_output=True, text=True)
+                        "silencedetect=noise=-35dB:d=0.35", "-f", "null", "-"], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
     starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r.stderr)]
     ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r.stderr)]
     mids = [(a + b) / 2 for a, b in zip(starts, ends)]

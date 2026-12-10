@@ -15,6 +15,12 @@ import re
 import sys
 from pathlib import Path
 
+for _s in (sys.stdout, sys.stderr):  # Windows defaults to a legacy code page; Arabic would crash
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 TIME = re.compile(r"(\d+):(\d{2}):(\d{2})[.,](\d{1,3})|(\d{1,2}):(\d{2})[.,](\d{1,3})")
 
 

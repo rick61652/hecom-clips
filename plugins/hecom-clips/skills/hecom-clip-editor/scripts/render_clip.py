@@ -22,6 +22,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hecom  # noqa: E402,F401  (UTF-8 output and ffmpeg lookup on Windows)
+
 W, H = 1080, 1920
 RLM = "‏"
 ARABIC = re.compile(r"[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]")
@@ -76,8 +79,10 @@ def fmt_tc(secs):
     return f"{h:02d}:{m:02d}:{s:02d}.{ms:03d}"
 
 
-def run(cmd, capture=False):
-    res = subprocess.run(cmd, capture_output=True, text=True)
+def run(cmd, capture=False, cwd=None, must=True):
+    res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=cwd)
+    if res.returncode != 0 and not must:
+        return None
     if res.returncode != 0:
         tail = (res.stderr or "")[-3000:]
         die(f"command failed: {' '.join(cmd[:6])} ...\n{tail}")
@@ -490,21 +495,32 @@ def main():
         # 3) subtitles
         files["ass"].write_text(build_ass(plan), encoding="utf-8")
         files["srt"].write_text(build_srt(plan), encoding="utf-8")
-        ass_path = str(files["ass"]).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
-        sub = f"subtitles='{ass_path}'"
+        # ffmpeg's filter syntax trips on drive letters (C:) and quotes in paths, so run from the
+        # subtitle file's folder and pass plain relative names. Fonts are copied next to it.
+        sub_dir = files["ass"].parent
+        sub = f"subtitles={files['ass'].name}"
         if a.fontsdir:
-            fd = str(Path(a.fontsdir).expanduser().resolve()).replace("\\", "/").replace(":", "\\:")
-            sub += f":fontsdir='{fd}'"
-        run(["ffmpeg", "-hide_banner", "-y", "-i", str(files["master"]), "-vf", sub,
-             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-             "-c:a", "copy", "-movflags", "+faststart", str(files["public"])])
+            fdir = sub_dir / ".fonts-tmp"
+            fdir.mkdir(exist_ok=True)
+            for f in Path(a.fontsdir).expanduser().resolve().glob("*.[ot]tf"):
+                shutil.copy2(f, fdir / f.name)
+            sub += f":fontsdir={fdir.name}"
+        try:
+            run(["ffmpeg", "-hide_banner", "-y", "-i", str(files["master"].resolve()), "-vf", sub,
+                 "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                 "-c:a", "copy", "-movflags", "+faststart", str(files["public"].resolve())], cwd=sub_dir)
+        finally:
+            shutil.rmtree(sub_dir / ".fonts-tmp", ignore_errors=True)
         # 4) contact sheet for eyes-on review (2 frames/s, timestamped)
         frames = max(1, math.ceil(final * 2))
         cols = 8
         rows = math.ceil(frames / cols)
-        run(["ffmpeg", "-hide_banner", "-y", "-i", str(files["public"]), "-vf",
-             f"fps=2,scale=216:384,drawtext=text='%{{pts\\:hms}}':x=4:y=4:fontsize=16:fontcolor=yellow:"
-             f"box=1:boxcolor=black@0.6,tile={cols}x{rows}", "-frames:v", "1", str(files["sheet"])])
+        sheet = ["ffmpeg", "-hide_banner", "-y", "-i", str(files["public"]), "-frames:v", "1", "-vf"]
+        stamped = (f"fps=2,scale=216:384,drawtext=text='%{{pts\\:hms}}':x=4:y=4:fontsize=16:fontcolor=yellow:"
+                   f"box=1:boxcolor=black@0.6,tile={cols}x{rows}")
+        # timestamps need a system font; some Windows ffmpeg builds have none configured
+        if run(sheet + [stamped, str(files["sheet"])], must=False) is None:
+            run(sheet + [f"fps=2,scale=216:384,tile={cols}x{rows}", str(files["sheet"])])
 
     out_info = {k: probe(files[k]) for k in ("master", "public")}
     report.update({

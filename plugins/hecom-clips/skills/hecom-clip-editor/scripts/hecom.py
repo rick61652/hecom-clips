@@ -21,6 +21,52 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+
+# ---------- Windows / cross-platform basics (runs on import, so every kit script gets it) ----------
+
+def _utf8_stdio():
+    """Windows consoles and pipes default to a legacy code page; Arabic output would crash."""
+    for s in (sys.stdout, sys.stderr):
+        try:
+            s.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
+def _windows_tool_path():
+    """winget adds ffmpeg to PATH only for NEW sessions; find it now so setup can continue."""
+    if os.name != "nt" or shutil.which("ffmpeg"):
+        return
+    local = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData/Local"))
+    dirs = [local / "Microsoft/WinGet/Links"]
+    dirs += sorted((local / "Microsoft/WinGet/Packages").glob("Gyan.FFmpeg*/*/bin"), reverse=True)
+    dirs += [Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "ffmpeg/bin", Path("C:/ffmpeg/bin")]
+    for d in dirs:
+        if (d / "ffmpeg.exe").exists():
+            os.environ["PATH"] = str(d) + os.pathsep + os.environ.get("PATH", "")
+            return
+
+
+def documents_dir():
+    """The real Documents folder (on Windows it is often inside OneDrive)."""
+    if os.name == "nt":
+        try:
+            import ctypes
+            from ctypes import wintypes
+            buf = ctypes.create_unicode_buffer(wintypes.MAX_PATH)
+            if ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, buf) == 0 and buf.value:  # CSIDL_PERSONAL
+                return Path(buf.value)
+        except Exception:
+            pass
+        od = Path(os.environ.get("OneDrive", "")) / "Documents"
+        if os.environ.get("OneDrive") and od.is_dir():
+            return od
+    return Path.home() / "Documents"
+
+
+_utf8_stdio()
+_windows_tool_path()
+
 CONFIG_DIR = Path(os.environ.get("HECOM_CONFIG_DIR", Path.home() / ".config" / "hecom-clips"))
 CONFIG = CONFIG_DIR / "config.json"
 KEYS = CONFIG_DIR / "keys.env"
@@ -47,12 +93,12 @@ DEFAULT_SETTINGS = {
 # ---------- config + keys ----------
 
 def load_config():
-    return json.loads(CONFIG.read_text()) if CONFIG.exists() else {"workspace": None, "steps": {}}
+    return json.loads(CONFIG.read_text(encoding="utf-8")) if CONFIG.exists() else {"workspace": None, "steps": {}}
 
 
 def save_config(cfg):
     CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-    CONFIG.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n")
+    CONFIG.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def read_keys():
@@ -90,7 +136,7 @@ def font_found(extra_dirs=()):
             for f in d.rglob("IBMPlexSansArabic*"):
                 return str(f.parent)
     if shutil.which("fc-list"):
-        out = subprocess.run(["fc-list", FONT_FAMILY], capture_output=True, text=True).stdout
+        out = subprocess.run(["fc-list", FONT_FAMILY], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
         if out.strip():
             return "system (fontconfig)"
     return None
@@ -101,7 +147,7 @@ def check():
     ffmpeg = shutil.which("ffmpeg")
     libass = False
     if ffmpeg:
-        filters = subprocess.run([ffmpeg, "-hide_banner", "-filters"], capture_output=True, text=True).stdout
+        filters = subprocess.run([ffmpeg, "-hide_banner", "-filters"], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
         libass = " subtitles " in filters
     font = font_found([ws / "brand/fonts"] if ws else [])
     res = {
@@ -136,7 +182,7 @@ def install_hint(missing):
 # ---------- commands ----------
 
 def cmd_init(path):
-    ws = Path(path).expanduser().resolve() if path else Path.home() / "Documents" / "H-Ecom Clips"
+    ws = Path(path).expanduser().resolve() if path else documents_dir() / "H-Ecom Clips"
     for f in FOLDERS:
         (ws / f).mkdir(parents=True, exist_ok=True)
     settings = ws / "settings.json"

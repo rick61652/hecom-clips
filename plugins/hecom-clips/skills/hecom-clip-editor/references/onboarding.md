@@ -12,13 +12,19 @@ Save progress after each step with `hecom.py record <step> done|skipped`, so a l
 resume where you stopped (`hecom.py status` → `onboarding_steps`).
 
 ## Step 1: Tools (`tools`)
-Run `python3 scripts/hecom.py check`.
-- If something is missing, install it yourself using the `how_to_fix` lines. **macOS:** Homebrew,
-  then `brew install ffmpeg`. If Homebrew itself is missing, its installer asks for the Mac
-  password, so ask the user to run that one installer line in the Terminal panel. **Windows:**
-  `winget install --id Gyan.FFmpeg -e`, then a fresh terminal.
-- If `python3` itself is missing: on macOS, accept the Command Line Tools prompt; on Windows,
-  `winget install Python.Python.3.12`.
+Run `python3 scripts/hecom.py check` (on Windows: `python scripts/hecom.py check`).
+- **Windows** (Aziz's computer):
+  - No Python yet (`python` opens the Microsoft Store or isn't found): run
+    `winget install -e --id Python.Python.3.12 --scope user`. Then call it by its full path,
+    `"$LOCALAPPDATA/Programs/Python/Python312/python.exe"`, until the Claude app is restarted.
+  - No ffmpeg: run `winget install -e --id Gyan.FFmpeg`. It's the full build, with libass for
+    subtitles. The kit finds it straight away, with no restart needed.
+  - If winget asks to accept its source agreements the first time, explain what it is and add
+    `--accept-source-agreements --accept-package-agreements` only after the user agrees.
+  - If Windows shows a permission (UAC) prompt, tell the user to click **Yes**. It's the installer.
+- **macOS:** Homebrew, then `brew install ffmpeg`. If Homebrew itself is missing, its installer
+  asks for the Mac password, so ask the user to run that one installer line in the Terminal
+  panel. No `python3`: accept the Command Line Tools prompt.
 - Re-run `check` until ffmpeg, ffprobe and libass are true, then `record tools done`.
 
 ## Step 2: Workspace (`workspace`)
